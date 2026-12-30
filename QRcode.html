@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR Origin &amp; Care Pilot Demo</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --line: #e7e5e4;
+      --accent: #7c2d12;
+      --accent-soft: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #fed7aa;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .lang-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    h1 { font-size: 20px; margin: 4px 0 6px; }
+    h2 { font-size: 14px; margin: 0 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .kv {
+      background: #fafaf9;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .kv small { display: block; color: var(--muted); font-size: 11px; }
+    .kv strong { font-size: 13px; }
+    ul { margin: 0; padding-left: 18px; }
+    li { margin-bottom: 6px; }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn {
+      flex: 1 1 140px;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: #fff; color: var(--accent); }
+    footer {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 4px 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="top">
+        <span class="badge" id="statusBadge">Pilot / Seller-declared</span>
+        <button class="lang-btn" id="langToggle" type="button">IT</button>
+      </div>
+      <div class="meta" id="shopName">Bottega Arno · Florence</div>
+      <h1 id="productTitle">Crossbody Bag - Classic</h1>
+      <div class="meta"><span id="batchLabel">Batch ID</span>: <strong id="batchId">FL-2026-04</strong></div>
+
+      <div class="grid">
+        <div class="kv">
+          <small id="materialLabel">Material (declared)</small>
+          <strong id="materialDeclared">Full-grain cowhide</strong>
+        </div>
+        <div class="kv">
+          <small id="originLabel">Origin statement</small>
+          <strong id="originStatement">Assembled in Tuscany</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="careHeading">Craft &amp; Care Guide</h2>
+      <ul id="careList"></ul>
+    </section>
+
+    <section class="card">
+      <h2 id="noteHeading">Seller Note</h2>
+      <p id="ownerNote" style="margin:0;">Hand-checked before display.</p>
+    </section>
+
+    <section class="card">
+      <h2 id="supportHeading">Support &amp; Feedback</h2>
+      <div class="actions">
+        <a class="btn btn-primary" id="whatsappLink" href="https://wa.me/390000000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-secondary" id="emailLink" href="mailto:hello@example.com">Email</a>
+      </div>
+    </section>
+
+    <footer id="disclaimerText">
+      Informational pilot page; not an official certification or trademark verification.
+    </footer>
+  </main>
+
+  <script>
+    const DATA = {
+      shop_name: "Bottega Arno · Florence",
+      product_title: "Crossbody Bag - Classic",
+      batch_id: "FL-2026-04",
+      material_declared: "Full-grain cowhide",
+      origin_statement: "Assembled in Tuscany",
+      verification_status: "Pilot / Seller-declared",
+      owner_note: "Hand-checked before display.",
+      whatsapp_url: "https://wa.me/390000000000",
+      email_url: "mailto:hello@example.com",
+      i18n: {
+        en: {
+          toggle: "IT",
+          batchLabel: "Batch ID",
+          materialLabel: "Material (declared)",
+          originLabel: "Origin statement",
+          careHeading: "Craft & Care Guide",
+          noteHeading: "Seller Note",
+          supportHeading: "Support & Feedback",
+          care: [
+            "Keep dry and away from direct heat.",
+            "Avoid alcohol, perfume, or harsh solvents.",
+            "Wipe gently with a soft dry cloth after use."
+          ],
+          disclaimer: "Informational pilot page; not an official certification or trademark verification."
+        },
+        it: {
+          toggle: "EN",
+          batchLabel: "Lotto",
+          materialLabel: "Materiale (dichiarato)",
+          originLabel: "Dichiarazione di origine",
+          careHeading: "Cura e manutenzione",
+          noteHeading: "Nota del venditore",
+          supportHeading: "Assistenza e feedback",
+          care: [
+            "Tenere asciutto e lontano da fonti di calore dirette.",
+            "Evitare alcol, profumi o solventi aggressivi.",
+            "Passare delicatamente un panno asciutto dopo l'uso."
+          ],
+          disclaimer: "Pagina pilota informativa; non costituisce certificazione ufficiale o marchio."
+        }
+      }
+    };
+
+    let lang = "en";
+    const careList = document.getElementById("careList");
+
+    function render() {
+      const t = DATA.i18n[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("langToggle").textContent = t.toggle;
+      document.getElementById("statusBadge").textContent = DATA.verification_status;
+      document.getElementById("shopName").textContent = DATA.shop_name;
+      document.getElementById("productTitle").textContent = DATA.product_title;
+      document.getElementById("batchLabel").textContent = t.batchLabel;
+      document.getElementById("batchId").textContent = DATA.batch_id;
+      document.getElementById("materialLabel").textContent = t.materialLabel;
+      document.getElementById("materialDeclared").textContent = DATA.material_declared;
+      document.getElementById("originLabel").textContent = t.originLabel;
+      document.getElementById("originStatement").textContent = DATA.origin_statement;
+      document.getElementById("careHeading").textContent = t.careHeading;
+      document.getElementById("noteHeading").textContent = t.noteHeading;
+      document.getElementById("ownerNote").textContent = DATA.owner_note;
+      document.getElementById("supportHeading").textContent = t.supportHeading;
+      document.getElementById("whatsappLink").href = DATA.whatsapp_url;
+      document.getElementById("emailLink").href = DATA.email_url;
+      document.getElementById("disclaimerText").textContent = t.disclaimer;
+
+      careList.innerHTML = "";
+      t.care.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        careList.appendChild(li);
+      });
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "en" ? "it" : "en";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
